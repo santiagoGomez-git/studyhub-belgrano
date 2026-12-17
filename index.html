@@ -14,133 +14,149 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen pb-24 md:pb-12 md:pt-28 select-none">
-    
-    <!-- NOTIFICACIÓN TOAST (FEEDBACK UX NO BLOQUEANTE) -->
-    <div id="toast-notificacion" role="status" aria-live="polite" class="fixed top-4 right-4 md:top-20 md:right-8 z-50 hidden max-w-sm px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all"></div>
 
-    <!-- NAVEGACIÓN RESPONSIVE (MOBILE FIRST: BOTTOM BAR -> DESKTOP: TOP BAR) -->
-    <nav aria-label="Navegación principal" class="fixed bottom-0 md:top-0 md:bottom-auto left-0 right-0 bg-white border-t md:border-t-0 md:border-b border-slate-200 shadow-xl md:shadow-sm px-6 py-2 md:py-3 flex justify-between items-center w-full z-40">
-        <div class="flex justify-around md:justify-start md:gap-8 w-full md:w-auto">
-            <button data-target="pantalla-home" class="nav-btn text-blue-600 flex flex-col md:flex-row items-center font-medium text-xs md:text-base space-y-0.5 md:space-y-0 md:space-x-2 hover:bg-slate-50 md:px-4 md:py-2 md:rounded-lg transition-all">
-                <span class="material-symbols-outlined text-2xl md:text-3xl font-light" aria-hidden="true">home</span><span>Inicio</span>
-            </button>
-            <button data-target="pantalla-apuntes" class="nav-btn text-slate-500 flex flex-col md:flex-row items-center font-medium text-xs md:text-base space-y-0.5 md:space-y-0 md:space-x-2 hover:bg-slate-50 md:px-4 md:py-2 md:rounded-lg transition-all">
-                <span class="material-symbols-outlined text-2xl md:text-3xl font-light" aria-hidden="true">menu_book</span><span>Apuntes</span>
-            </button>
-            <button data-target="pantalla-calendario" class="nav-btn text-slate-500 flex flex-col md:flex-row items-center font-medium text-xs md:text-base space-y-0.5 md:space-y-0 md:space-x-2 hover:bg-slate-50 md:px-4 md:py-2 md:rounded-lg transition-all">
-                <span class="material-symbols-outlined text-2xl md:text-3xl font-light" aria-hidden="true">calendar_month</span><span>Calendario</span>
-            </button>
-        </div>
-        
-        <!-- Selector Global de Roles -->
-        <div class="hidden md:flex items-center gap-3 border-l border-slate-200 pl-6">
-            <label for="selector-rol-global" class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Perfil Activo:</label>
-            <select id="selector-rol-global" class="bg-slate-50 border border-slate-200 text-sm rounded-lg px-3 py-1.5 outline-none cursor-pointer font-medium text-slate-700">
-                <option value="estudiante">👨‍🎓 Alumno</option>
-                <option value="profesor">👨‍🏫 Profesor / Admin</option>
-            </select>
-        </div>
-    </nav>
+<!-- NOTIFICACIÓN TOAST (FEEDBACK UX NO BLOQUEANTE) -->
+<div id="toast-notificacion" role="status" aria-live="polite" class="fixed top-4 right-4 md:top-20 md:right-8 z-50 hidden max-w-sm px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all"></div>
 
-    <!-- PANTALLA HOME -->
-    <section id="pantalla-home" class="p-4 w-full xl:w-9/12 mx-auto space-y-6 md:space-y-10">
-        <header class="flex items-center justify-between pt-4 md:pt-0">
-            <div class="flex items-center gap-4">
-                <div class="w-12 h-12 md:w-16 md:h-16 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-md">
-                    <span class="material-symbols-outlined text-3xl md:text-4xl" aria-hidden="true">school</span>
-                </div>
-                <div>
-                    <span class="text-xs md:text-base font-semibold text-blue-600 uppercase tracking-wider">¡Hola, Equipo StudyHub!</span>
-                    <h1 class="text-2xl md:text-5xl font-bold text-slate-900 mt-1">StudyHub Belgrano</h1>
-                </div>
-            </div>
-        </header>
-        
-        <article class="bg-white p-4 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-            <div class="flex items-center gap-2 text-slate-800">
-                <span class="material-symbols-outlined text-xl md:text-3xl" aria-hidden="true">notification_important</span>
-                <h2 class="font-semibold text-sm md:text-xl uppercase tracking-wide">Próximos Eventos</h2>
-            </div>
-            <div class="space-y-3" id="contenedor-alertas"></div>
-        </article>
+<!-- NAVEGACIÓN RESPONSIVE (MOBILE FIRST: BOTTOM BAR -> DESKTOP: TOP BAR) -->
+<nav aria-label="Navegación principal" class="fixed bottom-0 md:top-0 md:bottom-auto left-0 right-0 bg-white border-t md:border-t-0 md:border-b border-slate-200 shadow-xl md:shadow-sm px-6 py-2 md:py-3 flex justify-between items-center w-full z-40">
+    <div class="flex justify-around md:justify-start md:gap-8 w-full md:w-auto">
+        <button data-target="pantalla-home" class="nav-btn text-blue-600 flex flex-col md:flex-row items-center font-medium text-xs md:text-base space-y-0.5 md:space-y-0 md:space-x-2 hover:bg-slate-50 md:px-4 md:py-2 md:rounded-lg transition-all">
+            <span class="material-symbols-outlined text-2xl md:text-3xl font-light" aria-hidden="true">home</span><span>Inicio</span>
+        </button>
+        <button data-target="pantalla-apuntes" class="nav-btn text-slate-500 flex flex-col md:flex-row items-center font-medium text-xs md:text-base space-y-0.5 md:space-y-0 md:space-x-2 hover:bg-slate-50 md:px-4 md:py-2 md:rounded-lg transition-all">
+            <span class="material-symbols-outlined text-2xl md:text-3xl font-light" aria-hidden="true">menu_book</span><span>Apuntes</span>
+        </button>
+        <button data-target="pantalla-materias" class="nav-btn text-slate-500 flex flex-col md:flex-row items-center font-medium text-xs md:text-base space-y-0.5 md:space-y-0 md:space-x-2 hover:bg-slate-50 md:px-4 md:py-2 md:rounded-lg transition-all">
+            <span class="material-symbols-outlined text-2xl md:text-3xl font-light" aria-hidden="true">school</span><span>Materias</span>
+        </button>
+        <button data-target="pantalla-calendario" class="nav-btn text-slate-500 flex flex-col md:flex-row items-center font-medium text-xs md:text-base space-y-0.5 md:space-y-0 md:space-x-2 hover:bg-slate-50 md:px-4 md:py-2 md:rounded-lg transition-all">
+            <span class="material-symbols-outlined text-2xl md:text-3xl font-light" aria-hidden="true">calendar_month</span><span>Calendario</span>
+        </button>
+    </div>
 
-        <main class="grid grid-cols-2 gap-4 md:gap-8">
-            <div data-target="pantalla-apuntes" role="button" tabindex="0" aria-label="Ir al repositorio de apuntes" class="nav-trigger bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between h-32 md:h-48 cursor-pointer hover:border-blue-400 hover:shadow-md transition-all">
-                <span class="material-symbols-outlined text-blue-600 text-3xl md:text-5xl" aria-hidden="true">menu_book</span>
-                <div>
-                    <p class="text-3xl md:text-5xl font-bold text-slate-900" id="contador-apuntes">0</p>
-                    <p class="text-xs md:text-lg text-slate-600 font-medium mt-1">Apuntes disponibles</p>
-                </div>
-            </div>
-            <div data-target="pantalla-calendario" role="button" tabindex="0" aria-label="Ir al calendario académico" class="nav-trigger bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between h-32 md:h-48 cursor-pointer hover:border-emerald-400 hover:shadow-md transition-all">
-                <span class="material-symbols-outlined text-emerald-600 text-3xl md:text-5xl" aria-hidden="true">event_upcoming</span>
-                <div>
-                    <p class="text-3xl md:text-5xl font-bold text-slate-900">Agenda</p>
-                    <p class="text-xs md:text-lg text-slate-600 font-medium mt-1">Ver calendario completo</p>
-                </div>
-            </div>
-        </main>
+    <!-- Selector Global de Roles -->
+    <div class="hidden md:flex items-center gap-3 border-l border-slate-200 pl-6">
+        <label for="selector-rol-global" class="text-sm font-semibold text-slate-600 uppercase tracking-wide">Perfil Activo:</label>
+        <select id="selector-rol-global" class="bg-slate-50 border border-slate-200 text-sm rounded-lg px-3 py-1.5 outline-none cursor-pointer font-medium text-slate-700">
+            <option value="estudiante">👨‍🎓 Alumno</option>
+            <option value="profesor">👨‍🏫 Profesor / Admin</option>
+        </select>
+    </div>
+</nav>
 
-        <!-- BLOQUE DE RESPALDO DE DATOS (EXPORTAR / IMPORTAR JSON Y CSV) -->
-        <article class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<!-- PANTALLA HOME -->
+<section id="pantalla-home" class="p-4 w-full xl:w-9/12 mx-auto space-y-6 md:space-y-10">
+    <header class="flex items-center justify-between pt-4 md:pt-0">
+        <div class="flex items-center gap-4">
+            <div class="w-12 h-12 md:w-16 md:h-16 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-md">
+                <span class="material-symbols-outlined text-3xl md:text-4xl" aria-hidden="true">school</span>
+            </div>
             <div>
-                <h2 class="font-semibold text-base md:text-lg text-slate-900 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-blue-600" aria-hidden="true">cloud_sync</span>
-                    Respaldo y Portabilidad de Datos
-                </h2>
-                <p class="text-xs md:text-sm text-slate-600 mt-1">Exportá o importá tus eventos y favoritos (JSON / CSV) para conservar tu información en cualquier navegador o dispositivo.</p>
+                <span class="text-xs md:text-base font-semibold text-blue-600 uppercase tracking-wider">¡Hola, Equipo StudyHub!</span>
+                <h1 class="text-2xl md:text-5xl font-bold text-slate-900 mt-1">StudyHub Belgrano</h1>
             </div>
-            <div class="flex flex-wrap gap-2 w-full md:w-auto">
-                <button id="btn-exportar-json" aria-label="Exportar respaldo completo en formato JSON" class="flex-1 md:flex-none px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs md:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5">
-                    <span class="material-symbols-outlined text-base" aria-hidden="true">download</span> JSON
-                </button>
-                <button id="btn-exportar-csv" aria-label="Exportar eventos del calendario en formato CSV" class="flex-1 md:flex-none px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5">
-                    <span class="material-symbols-outlined text-base" aria-hidden="true">table_view</span> CSV
-                </button>
-                <label for="input-importar-archivo" role="button" tabindex="0" aria-label="Importar archivo de respaldo JSON o CSV" class="flex-1 md:flex-none px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs md:text-sm font-semibold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5">
-                    <span class="material-symbols-outlined text-base" aria-hidden="true">upload</span> Importar
-                </label>
-                <input type="file" id="input-importar-archivo" accept=".json,.csv" class="hidden">
-            </div>
-        </article>
-    </section>
+        </div>
+    </header>
 
-    <!-- PANTALLA APUNTES -->
-    <section id="pantalla-apuntes" class="p-4 w-full xl:w-9/12 mx-auto space-y-5 md:space-y-8 hidden">
-        <header class="pt-4 md:pt-0">
-            <h1 class="text-2xl md:text-4xl font-bold text-slate-900">Repositorio</h1>
-            <p class="text-xs md:text-base text-slate-600 mt-2">Buscá, guardá en favoritos y descargá el material didáctico de la carrera.</p>
-        </header>
-        <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar snap-x md:flex-wrap" id="contenedor-filtros"></div>
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6" id="contenedor-apuntes"></div>
-    </section>
+    <article class="bg-white p-4 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+        <div class="flex items-center gap-2 text-slate-800">
+            <span class="material-symbols-outlined text-xl md:text-3xl" aria-hidden="true">notification_important</span>
+            <h2 class="font-semibold text-sm md:text-xl uppercase tracking-wide">Próximos Eventos</h2>
+        </div>
+        <div class="space-y-3" id="contenedor-alertas"></div>
+    </article>
 
-    <!-- PANTALLA CALENDARIO -->
-    <section id="pantalla-calendario" class="p-4 w-full xl:w-9/12 mx-auto space-y-5 md:space-y-8 hidden">
-        <header class="pt-4 md:pt-0">
-            <h1 class="text-2xl md:text-4xl font-bold text-slate-900">Calendario Académico</h1>
-        </header>
+    <main class="grid grid-cols-2 gap-4 md:gap-8">
+        <div data-target="pantalla-apuntes" role="button" tabindex="0" aria-label="Ir al repositorio de apuntes" class="nav-trigger bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between h-32 md:h-48 cursor-pointer hover:border-blue-400 hover:shadow-md transition-all">
+            <span class="material-symbols-outlined text-blue-600 text-3xl md:text-5xl" aria-hidden="true">menu_book</span>
+            <div>
+                <p class="text-3xl md:text-5xl font-bold text-slate-900" id="contador-apuntes">0</p>
+                <p class="text-xs md:text-lg text-slate-600 font-medium mt-1">Apuntes disponibles</p>
+            </div>
+        </div>
+        <div data-target="pantalla-calendario" role="button" tabindex="0" aria-label="Ir al calendario académico" class="nav-trigger bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between h-32 md:h-48 cursor-pointer hover:border-emerald-400 hover:shadow-md transition-all">
+            <span class="material-symbols-outlined text-emerald-600 text-3xl md:text-5xl" aria-hidden="true">event_upcoming</span>
+            <div>
+                <p class="text-3xl md:text-5xl font-bold text-slate-900">Agenda</p>
+                <p class="text-xs md:text-lg text-slate-600 font-medium mt-1">Ver calendario completo</p>
+            </div>
+        </div>
+    </main>
 
-        <form id="form-evento" class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4 flex flex-col md:flex-row md:items-end gap-4 md:gap-6">
-            <div class="flex-1 space-y-2">
-                <label for="input-materia" class="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wide">Materia o Evaluación</label>
-                <input type="text" id="input-materia" placeholder="Ej: Trabajo Práctico 2" required class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm md:text-base focus:outline-none focus:border-blue-500">
-            </div>
-            <div class="w-full md:w-56 space-y-2">
-                <label for="input-fecha" class="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wide">Fecha exacta</label>
-                <input type="date" id="input-fecha" required class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm md:text-base focus:outline-none focus:border-blue-500">
-            </div>
-            <button type="submit" id="btn-submit-evento" class="w-full md:w-auto text-white px-8 py-3 rounded-xl text-sm md:text-base font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 bg-blue-600 hover:bg-blue-700">
-                Guardar Evento Personal
+    <!-- BLOQUE DE RESPALDO DE DATOS (EXPORTAR / IMPORTAR JSON Y CSV) -->
+    <article class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+            <h2 class="font-semibold text-base md:text-lg text-slate-900 flex items-center gap-2">
+                <span class="material-symbols-outlined text-blue-600" aria-hidden="true">cloud_sync</span>
+                Respaldo y Portabilidad de Datos
+            </h2>
+            <p class="text-xs md:text-sm text-slate-600 mt-1">Exportá o importá tus eventos y favoritos (JSON / CSV) para conservar tu información en cualquier navegador o dispositivo.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 w-full md:w-auto">
+            <button id="btn-exportar-json" aria-label="Exportar respaldo completo en formato JSON" class="flex-1 md:flex-none px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs md:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">download</span> JSON
             </button>
-        </form>
+            <button id="btn-exportar-csv" aria-label="Exportar eventos del calendario en formato CSV" class="flex-1 md:flex-none px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs md:text-sm font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">table_view</span> CSV
+            </button>
+            <label for="input-importar-archivo" role="button" tabindex="0" aria-label="Importar archivo de respaldo JSON o CSV" class="flex-1 md:flex-none px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs md:text-sm font-semibold rounded-xl transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">upload</span> Importar
+            </label>
+            <input type="file" id="input-importar-archivo" accept=".json,.csv" class="hidden">
+        </div>
+    </article>
+</section>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6" id="contenedor-calendario"></div>
-    </section>
+<!-- PANTALLA APUNTES -->
+<section id="pantalla-apuntes" class="p-4 w-full xl:w-9/12 mx-auto space-y-5 md:space-y-8 hidden">
+    <header class="pt-4 md:pt-0">
+        <h1 class="text-2xl md:text-4xl font-bold text-slate-900">Repositorio</h1>
+        <p class="text-xs md:text-base text-slate-600 mt-2">Buscá, guardá en favoritos y descargá el material didáctico de la carrera.</p>
+    </header>
+    <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar snap-x md:flex-wrap" id="contenedor-filtros"></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6" id="contenedor-apuntes"></div>
+</section>
 
-    <script src="js/modelo.js"></script>
-    <script src="js/vista.js"></script>
-    <script src="js/controlador.js"></script>
-    <script src="js/app.js"></script>
+<!-- PANTALLA MATERIAS -->
+<section id="pantalla-materias" class="p-4 w-full xl:w-9/12 mx-auto space-y-5 md:space-y-8 hidden" aria-labelledby="titulo-materias">
+    <header class="pt-4 md:pt-0">
+        <span class="text-xs md:text-sm font-semibold text-violet-700 uppercase tracking-wider">Tu recorrido académico</span>
+        <h1 id="titulo-materias" class="text-2xl md:text-4xl font-bold text-slate-900 mt-1">Materias</h1>
+        <p class="text-sm md:text-base text-slate-600 mt-2">
+            Encontrá los apuntes y eventos relacionados con cada materia.
+        </p>
+    </header>
+
+    <div id="contenedor-materias" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6"></div>
+</section>
+
+<!-- PANTALLA CALENDARIO -->
+<section id="pantalla-calendario" class="p-4 w-full xl:w-9/12 mx-auto space-y-5 md:space-y-8 hidden">
+    <header class="pt-4 md:pt-0">
+        <h1 class="text-2xl md:text-4xl font-bold text-slate-900">Calendario Académico</h1>
+    </header>
+
+    <form id="form-evento" class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-slate-100 space-y-4 flex flex-col md:flex-row md:items-end gap-4 md:gap-6">
+        <div class="flex-1 space-y-2">
+            <label for="input-materia" class="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wide">Materia o Evaluación</label>
+            <input type="text" id="input-materia" placeholder="Ej: Trabajo Práctico 2" required class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm md:text-base focus:outline-none focus:border-blue-500">
+        </div>
+        <div class="w-full md:w-56 space-y-2">
+            <label for="input-fecha" class="text-xs md:text-sm font-semibold text-slate-600 uppercase tracking-wide">Fecha exacta</label>
+            <input type="date" id="input-fecha" required class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm md:text-base focus:outline-none focus:border-blue-500">
+        </div>
+        <button type="submit" id="btn-submit-evento" class="w-full md:w-auto text-white px-8 py-3 rounded-xl text-sm md:text-base font-semibold shadow-md hover:shadow-lg transition-all active:scale-95 bg-blue-600 hover:bg-blue-700">
+            Guardar Evento Personal
+        </button>
+    </form>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6" id="contenedor-calendario"></div>
+</section>
+
+<script src="js/modelo.js"></script>
+<script src="js/vista.js"></script>
+<script src="js/controlador.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

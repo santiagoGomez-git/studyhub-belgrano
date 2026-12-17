@@ -17,8 +17,33 @@ class Modelo {
             { id: 'ingles', label: 'Inglés' }
         ];
 
+        this.materias = [
+            {
+                id: 'interfaces',
+                nombre: 'Arquitectura y Diseño de Interfaces',
+                docente: 'Prof. M. Belgrano',
+                descripcion: 'Diseño de interfaces, experiencia de usuario, accesibilidad y patrones de interacción.',
+                color: 'blue'
+            },
+            {
+                id: 'bd',
+                nombre: 'Base de Datos',
+                docente: 'Ing. G. Villaro',
+                descripcion: 'Modelado de datos, normalización, consultas SQL e integridad de la información.',
+                color: 'emerald'
+            },
+            {
+                id: 'ingles',
+                nombre: 'Inglés Técnico',
+                docente: 'Lic. J. Gómez',
+                descripcion: 'Vocabulario y comprensión de documentación técnica en inglés.',
+                color: 'amber'
+            }
+        ];
+
         // Persistencia en LocalStorage con fechas vigentes para la mesa de examen
         const eventosGuardados = JSON.parse(localStorage.getItem('studyhub_eventos'));
+
         if (eventosGuardados && eventosGuardados.length > 0) {
             this.eventos = eventosGuardados;
         } else {
@@ -32,27 +57,55 @@ class Modelo {
         this.favoritos = JSON.parse(localStorage.getItem('studyhub_favoritos')) || [];
     }
 
-    obtenerTodosLosApuntes() { return this.apuntes; }
-    obtenerApuntePorId(id) { return this.apuntes.find(a => a.id === id); }
+    obtenerTodosLosApuntes() {
+        return this.apuntes;
+    }
+
+    obtenerApuntePorId(id) {
+        return this.apuntes.find(apunte => apunte.id === id);
+    }
 
     obtenerApuntesPorCategoria(categoria) {
         if (categoria === 'todos') return this.apuntes;
-        if (categoria === 'favoritos') return this.apuntes.filter(apunte => this.favoritos.includes(apunte.id));
+        if (categoria === 'favoritos') {
+            return this.apuntes.filter(apunte => this.favoritos.includes(apunte.id));
+        }
         return this.apuntes.filter(apunte => apunte.categoria === categoria);
     }
 
-    obtenerCantidadApuntes() { return this.apuntes.length; }
-    obtenerCategorias() { return this.categorias; }
-    obtenerEventos() { return this.eventos; }
-    obtenerFavoritos() { return this.favoritos; }
+    obtenerCantidadApuntes() {
+        return this.apuntes.length;
+    }
+
+    obtenerCategorias() {
+        return this.categorias;
+    }
+
+    obtenerMaterias() {
+        return this.materias;
+    }
+
+    obtenerMateriaPorId(id) {
+        return this.materias.find(materia => materia.id === id);
+    }
+
+    obtenerEventos() {
+        return this.eventos;
+    }
+
+    obtenerFavoritos() {
+        return this.favoritos;
+    }
 
     toggleFavorito(id) {
         const index = this.favoritos.indexOf(id);
+
         if (index === -1) {
             this.favoritos.push(id);
         } else {
             this.favoritos.splice(index, 1);
         }
+
         localStorage.setItem('studyhub_favoritos', JSON.stringify(this.favoritos));
     }
 
@@ -63,7 +116,7 @@ class Modelo {
     }
 
     eliminarEvento(id) {
-        this.eventos = this.eventos.filter(e => e.id !== id);
+        this.eventos = this.eventos.filter(evento => evento.id !== id);
         localStorage.setItem('studyhub_eventos', JSON.stringify(this.eventos));
     }
 
@@ -76,14 +129,18 @@ class Modelo {
             eventos: this.eventos,
             favoritos: this.favoritos
         };
+
         return JSON.stringify(respaldo, null, 2);
     }
 
     exportarCSV() {
         const encabezados = ['id', 'fecha', 'mesStr', 'dia', 'tipo', 'materia', 'detalle', 'color'];
-        const filas = this.eventos.map(e =>
-            encabezados.map(campo => `"${String(e[campo] || '').replace(/"/g, '""')}"`).join(',')
+        const filas = this.eventos.map(evento =>
+            encabezados
+                .map(campo => `"${String(evento[campo] || '').replace(/"/g, '""')}"`)
+                .join(',')
         );
+
         // Incluye BOM UTF-8 para compatibilidad directa con Microsoft Excel
         return '\uFEFF' + [encabezados.join(','), ...filas].join('\n');
     }
@@ -91,9 +148,11 @@ class Modelo {
     // IMPORTAR DATOS (JSON y CSV)
     importarJSON(contenidoTexto) {
         const datos = JSON.parse(contenidoTexto);
+
         if (!Array.isArray(datos.eventos)) {
             throw new Error('El archivo JSON no contiene una lista válida de eventos.');
         }
+
         this.eventos = datos.eventos;
         this.favoritos = Array.isArray(datos.favoritos) ? datos.favoritos : [];
 
@@ -104,13 +163,17 @@ class Modelo {
     importarCSV(contenidoTexto) {
         const textoLimpio = contenidoTexto.replace(/^\uFEFF/, '').trim();
         const lineas = textoLimpio.split(/\r?\n/);
-        if (lineas.length < 2) throw new Error('El archivo CSV está vacío o no tiene registros.');
+
+        if (lineas.length < 2) {
+            throw new Error('El archivo CSV está vacío o no tiene registros.');
+        }
 
         const delimitador = lineas[0].includes(';') ? ';' : ',';
         const nuevosEventos = [];
 
         for (let i = 1; i < lineas.length; i++) {
             if (!lineas[i].trim()) continue;
+
             const columnas = this._parsearLineaCSV(lineas[i], delimitador);
             if (columnas.length < 6) continue;
 
@@ -122,11 +185,16 @@ class Modelo {
                 tipo: columnas[4] || 'Personal',
                 materia: columnas[5],
                 detalle: columnas[6] || 'Importado desde CSV',
-                color: ['red', 'amber', 'emerald', 'blue'].includes(columnas[7]) ? columnas[7] : 'blue'
+                color: ['red', 'amber', 'emerald', 'blue'].includes(columnas[7])
+                    ? columnas[7]
+                    : 'blue'
             });
         }
 
-        if (nuevosEventos.length === 0) throw new Error('No se encontraron eventos válidos en el CSV.');
+        if (nuevosEventos.length === 0) {
+            throw new Error('No se encontraron eventos válidos en el CSV.');
+        }
+
         this.eventos = nuevosEventos;
         localStorage.setItem('studyhub_eventos', JSON.stringify(this.eventos));
     }
@@ -137,21 +205,23 @@ class Modelo {
         let enComillas = false;
 
         for (let i = 0; i < linea.length; i++) {
-            const char = linea[i];
-            if (char === '"') {
+            const caracter = linea[i];
+
+            if (caracter === '"') {
                 if (enComillas && linea[i + 1] === '"') {
                     actual += '"';
                     i++;
                 } else {
                     enComillas = !enComillas;
                 }
-            } else if (char === delimitador && !enComillas) {
+            } else if (caracter === delimitador && !enComillas) {
                 resultado.push(actual.trim());
                 actual = '';
             } else {
-                actual += char;
+                actual += caracter;
             }
         }
+
         resultado.push(actual.trim());
         return resultado;
     }
